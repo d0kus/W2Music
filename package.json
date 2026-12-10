@@ -1,0 +1,23 @@
+{
+  "name": "w2music",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d0kus/W2Music.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/d0kus/W2Music/issues"
+  },
+  "homepage": "https://github.com/d0kus/W2Music#readme"
+}
