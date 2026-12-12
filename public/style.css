@@ -226,7 +226,7 @@ button {
   color: var(--muted);
 }
 
-.song-artist {
+.song .song-artist {
   color: var(--text);
   font-weight: 500;
 }
