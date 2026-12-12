@@ -54,26 +54,16 @@ export async function handleRequest(req, res) {
                 return;
             }
             artist = artist.trim();
-            try {
-                const songs = await getAll();
-                const filteredSongs = songs.filter(song => song.artist.toLowerCase() === artist.toLowerCase());
-                res.writeHead(200, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify(filteredSongs));
-                return;
-            } catch (error) {
-                res.writeHead(500, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ error: 'Failed to fetch songs' }));
-                return;
-            }
+            const songs = await getAll();
+            const filteredSongs = songs.filter(song => song.artist.toLowerCase() === artist.toLowerCase());
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify(filteredSongs));
+            return;
         }
-        try {
             const songs = await getAll();
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(songs));
-        } catch (error) {
-            res.writeHead(500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Failed to fetch songs' }));
-        }
+        
     }
     else if (req.method === 'GET' && pathname.startsWith('/api/songs/') && pathname.split('/').length === 4) {
         const id = pathname.split('/')[3];
@@ -82,7 +72,6 @@ export async function handleRequest(req, res) {
             res.end(JSON.stringify({ error: 'Missing song ID' }));
             return;
         }
-        try {
             const song = await getById(id);
             if (!song) {
                 res.writeHead(404, { 'Content-Type': 'application/json' });
@@ -91,10 +80,8 @@ export async function handleRequest(req, res) {
             }
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(song));
-        } catch (error) {
-            res.writeHead(500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Failed to fetch song' }));
-        }
+         
+        
     }
     else if (req.method === 'POST' && pathname === '/api/songs') {
         let songData;
@@ -105,7 +92,6 @@ export async function handleRequest(req, res) {
             res.end(JSON.stringify({ error: 'Invalid JSON in request body' }));
             return;
         }
-        try {
             if (!songData || typeof songData !== 'object' || Array.isArray(songData)) {
                 res.writeHead(400, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ error: 'Invalid song data' }));
@@ -153,11 +139,30 @@ export async function handleRequest(req, res) {
             const newSong = await create(readySongData);
             res.writeHead(201, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(newSong));
-        } catch (error) {
-            res.writeHead(500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Failed to create song' }));
-        }
+        
     }
+    else if (pathname === '/' || pathname === '/style.css' || pathname === '/app.js') {
+        res.writeHead(405, {
+            'Content-Type': 'application/json',
+            'Allow': 'GET'
+        });
+        res.end(JSON.stringify({ error: `Method ${req.method} not allowed` }));
+    }
+    else if (pathname === '/api/songs') {
+        res.writeHead(405, {
+            'Content-Type': 'application/json',
+            'Allow': 'GET, POST'
+        });
+        res.end(JSON.stringify({ error: `Method ${req.method} not allowed` }));
+    }
+    else if (pathname.startsWith('/api/songs/') && pathname.split('/').length === 4) {
+        res.writeHead(405, {
+            'Content-Type': 'application/json',
+            'Allow': 'GET'
+        });
+        res.end(JSON.stringify({ error: `Method ${req.method} not allowed` }));
+    }
+    
     else if (pathname === '/api' || pathname.startsWith('/api/')) {
         res.writeHead(404, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Not found' }));
