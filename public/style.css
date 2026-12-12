@@ -1,0 +1,237 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+:root {
+    color-scheme: dark;
+
+     --bg: #0f1115;
+     --surface: #181b22;
+     --surface-hover: #202530;
+     --input-bg: #11141a;
+     --border: #323946;
+     --input-border: #647084;
+     --text: #f1f5f9;
+     --muted: #9ca3af;
+
+     --accent: #a78bfa;
+     --accent-hover: #8b5cf6;
+     --accent-text: #1e1035;
+     --error: #f87171;
+}
+
+html {
+    scrollbar-gutter: stable;
+    scrollbar-color: #6b7280 var(--surface);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-block-size: 100dvh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+    accent-color: var(--accent);
+}
+
+.container {
+    max-inline-size: 1100px;
+    margin-inline: auto;
+    padding: 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.additional-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+#add-music-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem 1rem;
+    align-items: start;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.music-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+}
+
+.music-filter > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: min(420px, 100%);
+}
+
+.music-filter input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.music-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.add-block, .music-filter {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.title {
+    margin: 0;
+    font-size: 1.85rem;
+}
+
+.form-title, .filter-title, .list-title {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+input[type="text"], input[type="number"], input[type="search"] {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 0.5px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.radio-group {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.radio-group label:has(:checked) {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+button {
+  min-block-size: 44px;
+  padding: 0 1.15rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.add-music-btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid transparent;
+}
+
+.add-music-btn:hover {
+  background: var(--accent-hover);
+}
+
+#reset-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--input-border);
+}
+
+#reset-btn:hover {
+  background: var(--surface-hover);
+}
+
+.error-message {
+  min-block-size: 1.15rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--error);
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.song {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.song:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.song-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.song p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.song-artist {
+  color: var(--text);
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-text);
+}

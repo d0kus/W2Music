@@ -55,7 +55,7 @@ export async function handleRequest(req, res) {
             }
             artist = artist.trim();
             const songs = await getAll();
-            const filteredSongs = songs.filter(song => song.artist.toLowerCase() === artist.toLowerCase());
+            const filteredSongs = songs.filter(song => song.artist.toLowerCase().includes(artist.toLowerCase()));
             res.writeHead(200, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify(filteredSongs));
             return;
@@ -119,7 +119,7 @@ export async function handleRequest(req, res) {
             }
             else if (!songData.durationSec || typeof songData.durationSec !== 'number' || songData.durationSec <= 0) {
                 res.writeHead(400, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ error: 'Invalid or missing duration' }));
+                res.end(JSON.stringify({ error: 'Invalid or missing durationSec' }));
                 return;
             }
             else if (typeof songData.isFavorite !== 'boolean') {
@@ -167,7 +167,6 @@ export async function handleRequest(req, res) {
         res.writeHead(404, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Not found' }));
     }
-    
     else {
         res.writeHead(404, { 'Content-Type': 'text/html' });
         res.end(`<h1>404 Not Found</h1><p>The requested URL ${pathname} was not found on this server.</p>`);

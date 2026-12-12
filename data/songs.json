@@ -1,74 +1,110 @@
 [
-    {
-        "id": 1,
-        "title": "Reflections",
-        "artist": "The Neighborhood",
-        "album": "Hard To Imagine The Neighbourhood Ever Changing",
-        "durationSec": 245,
-        "genre": "Alternative",
-        "isFavorite": true
-    },
-    {
-        "id": 2,
-        "title": "Blinding Lights",
-        "artist": "The Weeknd",
-        "album": "Blinding Lights",
-        "durationSec": 202,
-        "genre": "Pop",
-        "isFavorite": true
-    },
-    {
-        "id": 3,
-        "title": "Ciggarettes out the Window",
-        "artist": "TV Girl",
-        "album": "Who Really Cares",
-        "durationSec": 199,
-        "genre": "Indie Pop",
-        "isFavorite": false
-    },
-    {
-        "id": 4,
-        "title": "The Less I Know The Better",
-        "artist": "Tame Impala",
-        "album": "Currents",
-        "durationSec": 217,
-        "genre": "Psychedelic Rock",
-        "isFavorite": false
-    },
-    {
-        "id": 5,
-        "title": "Can You Feel My Heart",
-        "artist": "Bring Me The Horizon",
-        "album": "Sempiternal",
-        "durationSec": 229,
-        "genre": "Metalcore",
-        "isFavorite": true
-    },
-    {
-        "id": 6,
-        "title": "Wicked Game",
-        "artist": "Chris Isaak",
-        "album": "Heart Shaped World",
-        "durationSec": 290,
-        "genre": "Rock",
-        "isFavorite": true
-    },
-    {
-        "id": 7,
-        "title": "Shape Of My Heart",
-        "artist": "Sting",
-        "album": "Ten Summoner's Tales",
-        "durationSec": 280,
-        "genre": "Pop",
-        "isFavorite": true
-    },
-    {
-        "id": 8,
-        "title": "SICKO MODE",
-        "artist": "Travis Scott",
-        "album": "ASTROWORLD",
-        "durationSec": 313,
-        "genre": "Hip Hop",
-        "isFavorite": true
-    }
+  {
+    "id": 1,
+    "title": "Reflections",
+    "artist": "The Neighborhood",
+    "album": "Hard To Imagine The Neighbourhood Ever Changing",
+    "durationSec": 245,
+    "genre": "Alternative",
+    "isFavorite": true
+  },
+  {
+    "id": 2,
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "album": "Blinding Lights",
+    "durationSec": 202,
+    "genre": "Pop",
+    "isFavorite": true
+  },
+  {
+    "id": 3,
+    "title": "Ciggarettes out the Window",
+    "artist": "TV Girl",
+    "album": "Who Really Cares",
+    "durationSec": 199,
+    "genre": "Indie Pop",
+    "isFavorite": false
+  },
+  {
+    "id": 4,
+    "title": "The Less I Know The Better",
+    "artist": "Tame Impala",
+    "album": "Currents",
+    "durationSec": 217,
+    "genre": "Psychedelic Rock",
+    "isFavorite": false
+  },
+  {
+    "id": 5,
+    "title": "Can You Feel My Heart",
+    "artist": "Bring Me The Horizon",
+    "album": "Sempiternal",
+    "durationSec": 229,
+    "genre": "Metalcore",
+    "isFavorite": true
+  },
+  {
+    "id": 6,
+    "title": "Wicked Game",
+    "artist": "Chris Isaak",
+    "album": "Heart Shaped World",
+    "durationSec": 290,
+    "genre": "Rock",
+    "isFavorite": true
+  },
+  {
+    "id": 7,
+    "title": "Shape Of My Heart",
+    "artist": "Sting",
+    "album": "Ten Summoner's Tales",
+    "durationSec": 280,
+    "genre": "Pop",
+    "isFavorite": true
+  },
+  {
+    "id": 8,
+    "title": "SICKO MODE",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
+    "durationSec": 313,
+    "genre": "Hip Hop",
+    "isFavorite": true
+  },
+  {
+    "id": "4f1b6775-f44f-4d79-ac1b-83c760f44934",
+    "title": "Box",
+    "artist": "Kendrick",
+    "album": "tew",
+    "genre": "-",
+    "durationSec": 22,
+    "isFavorite": false
+  },
+  {
+    "id": "d298b6e9-1108-42fd-b8dc-1c8d4c90e6e2",
+    "title": "Box",
+    "artist": "Kendrick",
+    "album": "tew",
+    "genre": "-",
+    "durationSec": 22,
+    "isFavorite": false
+  },
+  {
+    "id": "0c9f3879-214c-4c85-85dd-5ab51adc40e0",
+    "title": "ssd",
+    "artist": "sd",
+    "album": "sd",
+    "genre": "22",
+    "durationSec": 22,
+    "isFavorite": true
+  },
+  {
+    "id": "9383dded-e451-47fa-9400-f2da609f702f",
+    "title": "фыввфы",
+    "artist": "ыфывфыв",
+    "album": "фыв",
+    "genre": "1212",
+    "durationSec": 22,
+    "isFavorite": true
+  }
 ]
