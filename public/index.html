@@ -3,9 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="color-scheme" content="dark">
+    <title>W2Music</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
 </head>
 <body>
-<h1>Welcome to W2Music</h1>
+<div class="container">
+    <h1 class="title">Welcome to W2Music</h1>
+    <div class="additional-blocks">
+        <div class="add-block">
+            <h2 class="form-title">Add New Music</h2>
+            <form id="add-music-form">
+                <div class="field">
+                    <label for="new-title">Title:</label>
+                    <input type="text" id="new-title" name="new-title" placeholder="Enter song title">
+                    <p id="error-message-title" class="error-message"></p>
+                </div>
+                <div class="field">
+                    <label for="new-artist">Artist:</label>
+                    <input type="text" id="new-artist" name="new-artist" placeholder="Enter artist name">
+                    <p id="error-message-artist" class="error-message"></p>
+                </div>
+                <div class="field">
+                    <label for="new-album">Album:</label>
+                    <input type="text" id="new-album" name="new-album" placeholder="Enter album name">
+                    <p id="error-message-album" class="error-message"></p>
+                </div>
+                <div class="field">
+                    <label for="new-duration">Duration:</label>
+                    <input type="number" id="new-duration" name="new-duration" placeholder="Enter duration(in seconds)">
+                    <p id="error-message-duration" class="error-message"></p>
+                </div>
+                <div class="field">
+                    <label for="new-genre">Genre:</label>
+                    <input type="text" id="new-genre" name="new-genre" placeholder="Enter genre">
+                    <p id="error-message-genre" class="error-message"></p>
+                </div>
+                <div class="field favorite-field">
+                    <span>Favorite:</span>
+                    <div class="radio-group">
+                        <label><input type="radio" id="new-favorite-yes" name="new-favorite" value="yes" checked> Yes</label>
+                         <label><input type="radio" id="new-favorite-no" name="new-favorite" value="no"> No</label>
+                    </div>
+                 </div>
+                <div class="form-actions">
+                    <button class="add-music-btn" type="submit">Add Music</button>
+                    <p id="server-error" class="error-message hidden"></p>
+                </div>
+            </form>
+        </div>
+        <div class="music-filter">
+            <h2 class="filter-title">Filter Music</h2>
+            <label for="artist">Artist:</label>
+            <div>
+                <input type="text" id="artist" name="artist" placeholder="Enter artist name">
+                <button type="button" id="reset-btn">Reset</button>
+            </div>
+        </div>
+    </div>
+    <div class="music-list">
+        <h2 class="list-title">Music List</h2>
+        <div id="music-container" class="music-container">
+            <!-- Music items will be dynamically added here -->
+        </div>
+    </div>
+</div>
+<script src="app.js" defer></script>
 </body>
 </html>
