@@ -1,16 +1,18 @@
 import { appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 
 const LOG_DIR = path.resolve('logs');
 const LOG_FILE = path.join(LOG_DIR, 'requests.log');
 
-export function logRequest(req, res) {
+export function logRequest(req, res, next) {
+    req.requestId = randomUUID();
     const startTime = Date.now();
     const timestamp = new Date().toISOString();
 
     res.on('finish', async () => {
         const duration = Date.now() - startTime;
-        const logLine = `[${timestamp}] ${req.method} ${req.url} ${res.statusCode} ${duration}ms`;
+        const logLine = `[${timestamp}] ${req.method} ${req.originalUrl} ${res.statusCode} ${duration}ms`;
 
         console.log(logLine);
 
@@ -21,4 +23,5 @@ export function logRequest(req, res) {
             console.error('Failed to write request log:', err.message);
         }
     });
+    next();
 }
