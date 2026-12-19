@@ -13,6 +13,32 @@
 <body>
 <div class="container">
     <h1 class="title">Welcome to W2Music</h1>
+    <div class="stats-block">
+        <div class="stat-card">
+            <span class="stat-label">Total Songs</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Favorite Songs</span>
+            <strong id="stat-favorite" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Total Duration</span>
+            <strong id="stat-total-duration" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Total Artists</span>
+            <strong id="stat-total-artists" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Total Genres</span>
+            <strong id="stat-genres" class="stat-value">0</strong>
+        </div>
+    </div>
+    <div id="status-banner" role="status" class="status-banner is-hidden">
+      
+    </div>
+
     <div class="additional-blocks">
         <div class="add-block">
             <h2 class="form-title">Add New Music</h2>
@@ -55,22 +81,118 @@
                 </div>
             </form>
         </div>
-        <div class="music-filter">
-            <h2 class="filter-title">Filter Music</h2>
-            <label for="artist">Artist:</label>
-            <div>
-                <input type="text" id="artist" name="artist" placeholder="Enter artist name">
-                <button type="button" id="reset-btn">Reset</button>
+        <search class="music-filter">
+            <h2 class="filter-title">Search & Filter</h2>
+            <div class="filter-controls">
+                <div class="field">
+                    <label for="search-music">Search:</label>
+                    <input type="search" id="search-music" name="search" placeholder="Title, artist, album, genre...">
+                </div>
+
+                <div class="field">
+                    <label for="artist">Artist:</label>
+                    <input type="text" id="artist" name="artist" placeholder="Filter by artist">
+                </div>
+
+                <div class="field">
+                    <label for="sort-by">Sort by:</label>
+                    <select id="sort-by" name="sort">
+                        <option value="">Default</option>
+                        <option value="title">Title</option>
+                        <option value="artist">Artist</option>
+                        <option value="album">Album</option>
+                        <option value="genre">Genre</option>
+                        <option value="durationSec">Duration</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="sort-order">Order:</label>
+                    <select id="sort-order" name="order">
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="page-limit">Per page:</label>
+                    <select id="page-limit" name="limit">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+
+                <div class="field filter-reset-field">
+                    <button type="button" id="reset-btn">Reset</button>
+                </div>
             </div>
-        </div>
+        </search>
     </div>
     <div class="music-list">
         <h2 class="list-title">Music List</h2>
         <div id="music-container" class="music-container">
             <!-- Music items will be dynamically added here -->
         </div>
+        <div class="pagination" id="pagination">
+            <button type="button" id="prev-page" class="pagination-btn">Previous</button>
+            <span id="page-info" class="page-info">Page 1 of 1</span>
+            <button type="button" id="next-page" class="pagination-btn">Next</button>
+        </div>
     </div>
 </div>
+<dialog id="details-dialog" class="modal" aria-labelledby="details-title" closedby="any">
+    <h1 id="details-title" class="dialog-title">Song Details</h1>
+    <dl id="details-content" class="details-list"></dl>
+    <form method="dialog" class="dialog-actions">
+        <button type="submit" class="btn-secondary" autofocus>Close</button>
+    </form>
+</dialog>
+<dialog id="edit-dialog" class="modal" aria-labelledby="edit-title-heading">
+    <h1 id="edit-title-heading" class="dialog-title">Edit Song</h1>
+    <form id="edit-music-form" class="dialog-form">
+        <div class="field">
+            <label for="edit-title">Title:</label>
+            <input type="text" id="edit-title" required autofocus>
+        </div>
+        <div class="field">
+            <label for="edit-artist">Artist:</label>
+            <input type="text" id="edit-artist" required>
+        </div>
+        <div class="field">
+            <label for="edit-album">Album:</label>
+            <input type="text" id="edit-album" required>
+        </div>
+        <div class="field">
+            <label for="edit-duration">Duration (seconds):</label>
+            <input type="number" id="edit-duration" min="1" max="3600" required>
+        </div>
+        <div class="field">
+            <label for="edit-genre">Genre:</label>
+            <input type="text" id="edit-genre" required>
+        </div>
+        <div class="field favorite-field">
+            <span>Favorite:</span>
+            <div class="radio-group">
+                <label><input type="radio" id="edit-favorite-yes" name="edit-favorite" value="yes"> Yes</label>
+                <label><input type="radio" id="edit-favorite-no" name="edit-favorite" value="no"> No</label>
+            </div>
+        </div>
+        <p id="edit-error" class="error-message hidden"></p>
+        <div class="dialog-actions">
+            <button type="button" id="edit-cancel-btn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="add-music-btn">Save Changes</button>
+        </div>
+    </form>
+</dialog>
+<dialog id="delete-dialog" class="modal" aria-labelledby="delete-title" closedby="any">
+    <h1 id="delete-title" class="dialog-title">Delete Song?</h1>
+    <p id="delete-message" class="dialog-text"></p>
+    <form method="dialog" class="dialog-actions">
+        <button value="cancel" class="btn-secondary" autofocus>Cancel</button>
+        <button value="delete" class="btn-danger">Delete</button>
+    </form>
+</dialog>
 <script src="app.js" defer></script>
 </body>
 </html>
