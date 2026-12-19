@@ -2,7 +2,7 @@
   {
     "id": 1,
     "title": "Reflections",
-    "artist": "The Neighborhood",
+    "artist": "The Neighbourhood",
     "album": "Hard To Imagine The Neighbourhood Ever Changing",
     "durationSec": 245,
     "genre": "Alternative",
@@ -12,14 +12,14 @@
     "id": 2,
     "title": "Blinding Lights",
     "artist": "The Weeknd",
-    "album": "Blinding Lights",
-    "durationSec": 202,
+    "album": "After Hours",
+    "durationSec": 200,
     "genre": "Pop",
     "isFavorite": true
   },
   {
     "id": 3,
-    "title": "Ciggarettes out the Window",
+    "title": "Cigarettes out the Window",
     "artist": "TV Girl",
     "album": "Who Really Cares",
     "durationSec": 199,
@@ -72,21 +72,129 @@
     "isFavorite": true
   },
   {
-    "id": "61b78203-628d-48b9-bdb7-44d7d172ca50",
-    "title": "1",
-    "artist": "paaaa",
-    "album": "aaa",
-    "genre": "pop",
-    "durationSec": 222,
+    "id": 9,
+    "title": "Sweater Weather",
+    "artist": "The Neighbourhood",
+    "album": "I Love You.",
+    "durationSec": 240,
+    "genre": "Alternative",
     "isFavorite": true
   },
   {
-    "id": "1ad7a30b-99c8-4434-ad70-63ed0f82ae00",
-    "title": "Shape",
-    "artist": "Kendrick",
-    "album": "tew",
-    "genre": "-",
-    "durationSec": 22,
+    "id": 10,
+    "title": "Starboy",
+    "artist": "The Weeknd",
+    "album": "Starboy",
+    "durationSec": 230,
+    "genre": "Pop",
+    "isFavorite": true
+  },
+  {
+    "id": 11,
+    "title": "After Hours",
+    "artist": "The Weeknd",
+    "album": "After Hours",
+    "durationSec": 361,
+    "genre": "Pop",
+    "isFavorite": false
+  },
+  {
+    "id": 12,
+    "title": "Borderline",
+    "artist": "Tame Impala",
+    "album": "The Slow Rush",
+    "durationSec": 238,
+    "genre": "Psychedelic Rock",
+    "isFavorite": true
+  },
+  {
+    "id": 13,
+    "title": "Lovers Rock",
+    "artist": "TV Girl",
+    "album": "French Exit",
+    "durationSec": 214,
+    "genre": "Indie Pop",
+    "isFavorite": true
+  },
+  {
+    "id": 14,
+    "title": "Throne",
+    "artist": "Bring Me The Horizon",
+    "album": "That's the Spirit",
+    "durationSec": 191,
+    "genre": "Metalcore",
+    "isFavorite": false
+  },
+  {
+    "id": 15,
+    "title": "goosebumps",
+    "artist": "Travis Scott",
+    "album": "Birds in the Trap Sing McKnight",
+    "durationSec": 244,
+    "genre": "Hip Hop",
+    "isFavorite": true
+  },
+  {
+    "id": 16,
+    "title": "Do I Wanna Know?",
+    "artist": "Arctic Monkeys",
+    "album": "AM",
+    "durationSec": 272,
+    "genre": "Indie Rock",
+    "isFavorite": true
+  },
+  {
+    "id": 17,
+    "title": "505",
+    "artist": "Arctic Monkeys",
+    "album": "Favourite Worst Nightmare",
+    "durationSec": 253,
+    "genre": "Indie Rock",
+    "isFavorite": false
+  },
+  {
+    "id": 18,
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "album": "A Night at the Opera",
+    "durationSec": 354,
+    "genre": "Rock",
+    "isFavorite": true
+  },
+  {
+    "id": 19,
+    "title": "Creep",
+    "artist": "Radiohead",
+    "album": "Pablo Honey",
+    "durationSec": 239,
+    "genre": "Alternative",
+    "isFavorite": false
+  },
+  {
+    "id": 20,
+    "title": "HUMBLE.",
+    "artist": "Kendrick Lamar",
+    "album": "DAMN.",
+    "durationSec": 177,
+    "genre": "Hip Hop",
+    "isFavorite": true
+  },
+  {
+    "id": 21,
+    "title": "Instant Crush",
+    "artist": "Daft Punk",
+    "album": "Random Access Memories",
+    "durationSec": 337,
+    "genre": "Electronic",
+    "isFavorite": false
+  },
+  {
+    "id": 22,
+    "title": "bad guy",
+    "artist": "Billie Eilish",
+    "album": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+    "durationSec": 194,
+    "genre": "Pop",
     "isFavorite": false
   }
 ]
