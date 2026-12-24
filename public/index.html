@@ -65,7 +65,9 @@
                 </div>
                 <div class="field">
                     <label for="new-genre">Genre:</label>
-                    <input type="text" id="new-genre" name="new-genre" placeholder="Enter genre">
+                    <select id="new-genre" name="new-genre">
+                        <option value="">Select a genre</option>
+                    </select>
                     <p id="error-message-genre" class="error-message"></p>
                 </div>
                 <div class="field favorite-field">
@@ -140,6 +142,15 @@
             <button type="button" id="next-page" class="pagination-btn">Next</button>
         </div>
     </div>
+    <section class="external-block" aria-labelledby="external-title">
+        <h2 id="external-title" class="form-title">Discover Songs (iTunes API)</h2>
+        <form id="external-search-form" class="external-search-form">
+            <label class="sr-only" for="external-query">Search iTunes tracks</label>
+            <input type="search" id="external-query" name="query" placeholder="Search tracks on iTunes (e.g. The Weeknd, Queen)...">
+            <button type="submit" id="external-search-btn" class="add-music-btn">Search iTunes</button>
+        </form>
+        <div id="external-results" class="external-results" aria-live="polite"></div>
+    </section>
 </div>
 <dialog id="details-dialog" class="modal" aria-labelledby="details-title" closedby="any">
     <h1 id="details-title" class="dialog-title">Song Details</h1>
@@ -169,7 +180,9 @@
         </div>
         <div class="field">
             <label for="edit-genre">Genre:</label>
-            <input type="text" id="edit-genre" required>
+            <select id="edit-genre" required>
+                <option value="">Select a genre</option>
+            </select>
         </div>
         <div class="field favorite-field">
             <span>Favorite:</span>

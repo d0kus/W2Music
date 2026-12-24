@@ -49,6 +49,11 @@ const editCancelBtn = document.getElementById('edit-cancel-btn');
 const deleteDialog = document.getElementById('delete-dialog');
 const deleteMessage = document.getElementById('delete-message');
 
+const externalForm = document.getElementById('external-search-form');
+const externalQueryInput = document.getElementById('external-query');
+const externalSearchBtn = document.getElementById('external-search-btn');
+const externalResults = document.getElementById('external-results');
+
 let editingSongId = null;
 let deletingSongId = null;
 
@@ -155,7 +160,7 @@ function handleOpenEdit(id) {
     editArtist.value = song.artist;
     editAlbum.value = song.album;
     editDuration.value = song.durationSec;
-    editGenre.value = song.genre;
+    editGenre.value = String(song.genreId);
     editFavoriteYes.checked = song.isFavorite;
     editFavoriteNo.checked = !song.isFavorite;
     editError.textContent = '';
@@ -173,7 +178,7 @@ editForm.addEventListener('submit', async (event) => {
         title: editTitle.value.trim(),
         artist: editArtist.value.trim(),
         album: editAlbum.value.trim(),
-        genre: editGenre.value.trim(),
+        genreId: Number(editGenre.value),
         durationSec: Number(editDuration.value),
         isFavorite: editFavoriteYes.checked
     };
@@ -299,6 +304,33 @@ async function fetchSongs() {
     } catch (error) {
         musicContainer.replaceChildren(createEl('p', 'error', error.message || 'Failed to load songs.'));
         console.error('Error fetching songs:', error);
+    }
+}
+
+async function fetchGenres() {
+    try {
+        const response = await fetch('/api/genres');
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(formatApiError(errorData, 'Failed to load genres'));
+        }
+        const genres = await response.json();
+        const genreSelects = [genreInput, editGenre];
+
+        genreSelects.forEach(select => {
+            const placeholder = createEl('option', '', 'Select a genre');
+            placeholder.value = '';
+            select.replaceChildren(placeholder);
+
+            genres.forEach(genre => {
+                const option = createEl('option', '', genre.name);
+                option.value = String(genre.id);
+                select.append(option);
+            });
+        });
+    } catch (error) {
+        console.error('Error fetching genres:', error);
+        showBanner('Failed to load genres. Please try again later.', 'error');
     }
 }
 
@@ -437,13 +469,14 @@ addMusicForm.addEventListener('submit', async (event) => {
         errorMessageAlbum.classList.remove('hidden');
         validError = true;
     }
-    if (!genreInput.value || !genreInput.value.trim()) {
-        errorMessageGenre.textContent = 'Please enter a genre.';
+    if (!genreInput.value) {
+        errorMessageGenre.textContent = 'Please select a genre.';
         errorMessageGenre.classList.remove('hidden');
         validError = true;
     }
-    if (!durationInput.value || isNaN(durationInput.value) || durationInput.value <= 0) {
-        errorMessageDuration.textContent = 'Please enter a valid duration.';
+    const durationNum = Number(durationInput.value);
+    if (!durationInput.value || !Number.isInteger(durationNum) || durationNum < 1 || durationNum > 3600) {
+        errorMessageDuration.textContent = 'Please enter a valid integer duration (1–3600).';
         errorMessageDuration.classList.remove('hidden');
         validError = true;
     }
@@ -455,8 +488,8 @@ addMusicForm.addEventListener('submit', async (event) => {
         title: titleInput.value.trim(),
         artist: artistAddInput.value.trim(),
         album: albumInput.value.trim(),
-        genre: genreInput.value.trim(),
-        durationSec: Number(durationInput.value),
+        genreId: Number(genreInput.value),
+        durationSec: durationNum,
         isFavorite: false
     };
     if (favoriteYes.checked) {
@@ -513,7 +546,7 @@ albumInput.addEventListener('input', () => {
     errorMessageAlbum.textContent = '';
 });
 
-genreInput.addEventListener('input', () => {
+genreInput.addEventListener('change', () => {
     errorMessageGenre.classList.add('hidden');
     errorMessageGenre.textContent = '';
 });
@@ -522,6 +555,50 @@ durationInput.addEventListener('input', () => {
     errorMessageDuration.classList.add('hidden');
     errorMessageDuration.textContent = '';
 });
+
+externalForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const query = externalQueryInput.value.trim();
+
+    externalResults.replaceChildren(createEl('p', 'status-text', 'Searching iTunes...'));
+    externalSearchBtn.disabled = true;
+
+    try {
+        const response = await fetch(`/api/external?query=${encodeURIComponent(query)}`);
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            externalResults.replaceChildren(
+                createEl('p', 'error', formatApiError(errorData, 'External API is unavailable.'))
+            );
+            return;
+        }
+
+        const tracks = await response.json();
+        externalResults.replaceChildren();
+
+        tracks.forEach(track => {
+            const card = createEl('article', 'song');
+            const durationText = track.durationSec != null ? formatDuration(track.durationSec) : 'N/A';
+            card.append(
+                createEl('h3', 'song-title', track.title || 'Untitled'),
+                createEl('p', 'song-artist', `Artist: ${track.artist || 'Unknown'}`),
+                createEl('p', 'song-album', `Album: ${track.album || 'Single'}`),
+                createEl('p', 'song-genre', `Genre: ${track.genre || 'Unknown'}`),
+                createEl('p', 'song-duration', `Duration: ${durationText}`)
+            );
+            externalResults.append(card);
+        });
+    } catch (error) {
+        console.error('Error fetching external songs:', error);
+        externalResults.replaceChildren(
+            createEl('p', 'error', 'Failed to load data from external API. Please try again later.')
+        );
+    } finally {
+        externalSearchBtn.disabled = false;
+    }
+});
+
+fetchGenres();
 
 fetchStats().catch(error => {
     console.error('Error fetching stats:', error);
