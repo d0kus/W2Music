@@ -1,5 +1,4 @@
 import { getAll, getById, create, update, remove } from '../repositories/songs.repository.js';
-import { randomUUID } from 'node:crypto';
 
 const ALLOWED_QUERY_PARAMS = new Set(['artist', 'search', 'sort', 'order', 'page', 'limit']);
 const ALLOWED_SORT_FIELDS = new Set(['title', 'artist', 'album', 'genre', 'durationSec']);
@@ -11,16 +10,12 @@ function createHttpError(statusCode, error, message) {
     return err;
 }
 
-async function checkDuplicate(title, artist, excludeId = null) {
-    const allSongs = await getAll();
-    const duplicate = allSongs.find(song =>
-        song.title.toLowerCase() === title.toLowerCase() &&
-        song.artist.toLowerCase() === artist.toLowerCase() &&
-        String(song.id) !== String(excludeId)
-    );
-    if (duplicate) {
-        throw createHttpError(409, 'Conflict', `Song with title "${title}" by artist "${artist}" already exists.`);
+function parseId(rawId){
+    const id = Number(rawId);
+    if (!/^\d+$/.test(rawId) || !Number.isInteger(id) || id < 1) {
+        throw createHttpError(400, 'Bad Request', `Invalid ID: ${rawId}`);
     }
+    return id;
 }
 
 export async function getAllSongs(query = {}) {
@@ -48,21 +43,10 @@ export async function getAllSongs(query = {}) {
     }
 
 
-    let allSongs = await getAll();
-    if (query.artist && query.artist.trim() !== '') {
-        const artistName = query.artist.trim().toLowerCase();
-        allSongs = allSongs.filter(song => song.artist.toLowerCase().includes(artistName));
-    }
-    if (query.search && String(query.search).trim() !== '') {
-        const searchTerm = query.search.trim().toLowerCase();
-        allSongs = allSongs.filter(song =>
-             song.title.toLowerCase().includes(searchTerm) ||
-             song.artist.toLowerCase().includes(searchTerm) ||
-             song.album.toLowerCase().includes(searchTerm) ||
-             song.genre.toLowerCase().includes(searchTerm)
-        );
-    }
-
+    const artist = query.artist ? String(query.artist).trim() : '';
+    const search = query.search ? String(query.search).trim() : '';
+    let allSongs = await getAll({artist, search});
+  
     if (sort) {
         const dir = order === 'asc' ? 1 : -1;
         allSongs.sort((a, b) => {
@@ -85,7 +69,8 @@ export async function getAllSongs(query = {}) {
 }
 
 export async function getSongById(id) {
-    const song = await getById(id);
+    const numericId = parseId(id);
+    const song = await getById(numericId);
     if (!song) {
         throw createHttpError(404, 'Not Found', `Song with id ${id} not found`);
     }
@@ -94,70 +79,65 @@ export async function getSongById(id) {
 
 export async function createSong(songData) {
     const newSongData = {
-        id: randomUUID(),
         title: songData.title.trim(),
         artist: songData.artist.trim(),
         album: songData.album.trim(),
-        genre: songData.genre.trim(),
+        genreId: songData.genreId,
         durationSec: songData.durationSec,
         isFavorite: songData.isFavorite
     };
 
-    await checkDuplicate(newSongData.title, newSongData.artist, newSongData.id);
     const newSong = await create(newSongData);
     return newSong;
 }
 
 export async function replaceSong(id, songData) {
-    const existingSong = await getById(id);
+    const numericId = parseId(id);
+    const existingSong = await getById(numericId);
     if (!existingSong) {
         throw createHttpError(404, 'Not Found', `Song with id ${id} not found`);
     }
 
     const replacedSong = {
-        id: existingSong.id,
         title: songData.title.trim(),
         artist: songData.artist.trim(),
         album: songData.album.trim(),
-        genre: songData.genre.trim(),
+        genreId: songData.genreId,
         durationSec: songData.durationSec,
         isFavorite: songData.isFavorite
     };
 
-    await checkDuplicate(replacedSong.title, replacedSong.artist, id);
-    const updatedSong = await update(id, replacedSong);
+    const updatedSong = await update(numericId, replacedSong);
     return updatedSong;
 }
 
 export async function patchSong(id, songData) {
-    const existingSong = await getById(id);
+    const numericId = parseId(id);
+    const existingSong = await getById(numericId);
     if (!existingSong) {
-        throw createHttpError(404, 'Not Found', `Song with id ${id} not found`);
+        throw createHttpError(404, 'Not Found', `Song with id ${numericId} not found`);
     }
 
     const updatedSong = { ...existingSong};
     if (songData.title !== undefined) updatedSong.title = songData.title.trim();
     if (songData.artist !== undefined) updatedSong.artist = songData.artist.trim();
     if (songData.album !== undefined) updatedSong.album = songData.album.trim();
-    if (songData.genre !== undefined) updatedSong.genre = songData.genre.trim();
+    if (songData.genreId !== undefined) updatedSong.genreId = songData.genreId;
     if (songData.durationSec !== undefined) updatedSong.durationSec = songData.durationSec;
     if (songData.isFavorite !== undefined) updatedSong.isFavorite = songData.isFavorite;
 
-    await checkDuplicate(updatedSong.title, updatedSong.artist, id);
-    const finalUpdatedSong = await update(id, updatedSong);
+    const finalUpdatedSong = await update(numericId, updatedSong);
     return finalUpdatedSong;
 }
 
 export async function deleteSong(id) {
-    const existingSong = await getById(id);
-    if (!existingSong) {
-        throw createHttpError(404, 'Not Found', `Song with id ${id} not found`);
+    const numericId = parseId(id);
+
+    const deleted = await remove(numericId);
+    if (!deleted) {
+        throw createHttpError(404, 'Not Found', `Song with id ${numericId} not found`);
     }
-    const success = await remove(id);
-    if (!success) {
-        throw createHttpError(500, 'Internal Server Error', `Failed to delete song with id ${id}`);
-    }
-    return { message: `Song with id ${id} deleted successfully` };
+    return { message: `Song with id ${numericId} deleted successfully` };
 }
 
 export async function getStats() {

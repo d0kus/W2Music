@@ -1,72 +1,67 @@
-import {readFile, writeFile} from 'node:fs/promises';
+import { pool } from '../config/db.js';
 
-const DATA_PATH = new URL('../data/songs.json', import.meta.url);
+const SONG_SELECT = `
+    SELECT
+        s.id,
+        s.title,
+        s.artist,
+        s.album,
+        s.duration_sec AS "durationSec",
+        s.is_favorite AS "isFavorite",
+        s.genre_id AS "genreId",
+        g.name AS "genre"
+    FROM songs s
+    JOIN genres g ON s.genre_id = g.id
+`;
 
-export async function getAll() {
-    try {
-        const raw = await readFile(DATA_PATH, 'utf-8');
-        const data = JSON.parse(raw);
+export async function getAll({ artist, search } = {}) {
+    const conditions = [];
+    const params = [];
 
-        if (!Array.isArray(data)) {
-            throw new Error('Data is not an array');
-        }
-
-        return data;
-    } catch (error) {
-        if (error.code === 'ENOENT') {
-            await writeFile(DATA_PATH, JSON.stringify([], null, 2));
-            return [];
-        }
-        throw new Error('Error reading songs file: ' + error.message);
+    if (artist) {
+        params.push(`%${artist}%`);
+        conditions.push(`s.artist ILIKE $${params.length}`);
     }
+
+    if (search) {
+        params.push(`%${search}%`);
+        const p = `$${params.length}`;
+        conditions.push(`(s.title ILIKE ${p} OR s.artist ILIKE ${p} OR s.album ILIKE ${p} OR g.name ILIKE ${p})`);
+    }
+
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const { rows } = await pool.query(`${SONG_SELECT} ${whereClause} ORDER BY s.id ASC`, params);
+
+    return rows;
 }
 
 export async function getById(id) {
-    try {
-        const data = await getAll();
-        return data.find(item => String(item.id) === String(id)) || null;
-    } catch (error) {
-        throw new Error('Error reading data file: ' + error.message);
-    }
+    const { rows } = await pool.query(`${SONG_SELECT} WHERE s.id = $1`, [id]);
+    return rows[0] ?? null;
 }
 
-export async function create(data){
-    try {
-        const allData = await getAll();
-        allData.push(data);
-        await writeFile(DATA_PATH, JSON.stringify(allData, null, 2));
-        return data;
-    } catch (error) {
-        throw new Error('Error writing data file: ' + error.message);
-    }
+export async function create(song){
+    const { title, artist, album, durationSec, isFavorite, genreId } = song;
+    const { rows } = await pool.query(
+        `INSERT INTO songs (title, artist, album, duration_sec, is_favorite, genre_id)
+         VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+        [title, artist, album, durationSec, isFavorite, genreId]
+    );
+    return getById(rows[0].id);
 }
 
 export async function update(id, updatedSong) {
-    try {
-        const data = await getAll();
-        const index = data.findIndex(song => String(song.id) === String(id));
-        if (index === -1) {
-            return null;
-        }
-        data[index] = updatedSong;
-        await writeFile(DATA_PATH, JSON.stringify(data, null, 2));
-        return updatedSong;
-    } catch (error) {
-        throw new Error('Error updating data file: ' + error.message);
-    }
+    const { title, artist, album, durationSec, isFavorite, genreId } = updatedSong;
+    const { rows } = await pool.query(
+        `UPDATE songs SET title = $1, artist = $2, album = $3, duration_sec = $4, is_favorite = $5, genre_id = $6
+         WHERE id = $7 RETURNING id`,
+        [title, artist, album, durationSec, isFavorite, genreId, id]
+    );
+    if (rows.length === 0) return null;
+    return getById(rows[0].id);
 }
 
 export async function remove(id) {
-    try {
-        const data = await getAll();
-        const index = data.findIndex(song => String(song.id) === String(id));
-        if (index === -1) {
-            return false;
-        }
-        data.splice(index, 1);
-        await writeFile(DATA_PATH, JSON.stringify(data, null, 2));
-        return true;
-    } catch (error) {
-        throw new Error('Error removing data file: ' + error.message);
-    }
+    const { rowCount } = await pool.query(`DELETE FROM songs WHERE id = $1`, [id]);
+    return rowCount > 0;
 }

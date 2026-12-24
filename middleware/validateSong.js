@@ -1,5 +1,5 @@
 
-const ALLOWED_FIELDS = new Set(['title', 'artist', 'album', 'durationSec', 'genre', 'isFavorite']);
+const ALLOWED_FIELDS = new Set(['title', 'artist', 'album', 'durationSec', 'genreId', 'isFavorite']);
 
 export function validateSong({partial = false} = {}) {
     return (req, res, next) => {
@@ -43,14 +43,14 @@ export function validateSong({partial = false} = {}) {
         }
 
         if (!partial || body.durationSec !== undefined) {
-            if (typeof body.durationSec !== 'number' || !Number.isFinite(body.durationSec) || body.durationSec <= 0 || body.durationSec > 3600) {
+            if (typeof body.durationSec !== 'number' || !Number.isInteger(body.durationSec) || body.durationSec <= 0 || body.durationSec > 3600) {
                 details.push({field: 'durationSec', message: 'Duration must be a number between 1 and 3600.'});
             }
         }
 
-        if (!partial || body.genre !== undefined) {
-            if (!body.genre || typeof body.genre !== 'string' || body.genre.trim() === '') {
-                details.push({field: 'genre', message: 'Genre must be a non-empty string.'});
+        if (!partial || body.genreId !== undefined) {
+            if (typeof body.genreId !== 'number' || !Number.isInteger(body.genreId) || body.genreId <= 0) {
+                details.push({field: 'genreId', message: 'Genre ID must be a positive integer.'});
             }
         }
 
