@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS songs;
+DROP TABLE IF EXISTS genres;
+
+CREATE TABLE genres (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE songs (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    artist VARCHAR(150) NOT NULL,
+    album VARCHAR(150) NOT NULL,
+    duration_sec INTEGER NOT NULL CHECK (duration_sec > 0 AND duration_sec <= 3600),
+    is_favorite BOOLEAN NOT NULL DEFAULT FALSE,
+    genre_id INTEGER NOT NULL REFERENCES genres(id) ON DELETE RESTRICT,
+    UNIQUE (title, artist)
+);
+
+CREATE INDEX idx_songs_genreId ON songs(genre_id);

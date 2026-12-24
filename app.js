@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { logRequest } from './middleware/logger.js';
 import songsRoutes from './routes/songs.routes.js';
+import genresRoutes from './routes/genres.routes.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -18,8 +19,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/songs', songsRoutes);
+app.use('/api/genres', genresRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
 export default app;
-
